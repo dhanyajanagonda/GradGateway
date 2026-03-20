@@ -2,8 +2,8 @@
 <html>
 
 <head>
+    <meta charset="UTF-8">
     <title>GradGateway - Login</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -28,14 +28,14 @@
 
             <div class="role-buttons">
                 <button type="button" id="studentBtn" class="role-btn active">Student</button>
-                <button type="button" id="employeeBtn" class="role-btn">Employer</button>
+		<button type="button" id="recruiterBtn" class="role-btn">Recruiter</button>
             </div>
 
             <form id="authForm">
                 <input type="text" id="username" placeholder="Enter Username" required>
                 <input type="email" id="email" placeholder="Enter Student Email" required>
                 <input type="password" id="password" placeholder="Enter Password" required>
-
+		<input type="hidden" id="role" value="student">
                 <button type="submit" class="submit-btn" id="submitBtn">Login</button>
             </form>
 

@@ -2,8 +2,8 @@
 <html>
 
 <head>
+    <meta charset="UTF-8">
     <title>GradGateway - Register</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
 
             <div class="role-buttons">
                 <button type="button" id="studentBtn" class="role-btn active">Student</button>
-                <button type="button" id="employeeBtn" class="role-btn">Employer</button>
+               <button type="button" id="recruiterBtn" class="role-btn">Recruiter</button>
             </div>
 
             <div class="requirements" id="requirementsBox" style="display: flex;">
@@ -37,9 +37,12 @@
 
             <form id="authForm">
                 <input type="text" id="username" placeholder="Enter Username" required>
+                <div id="companyField" style="display: none;">
+		<input type="text" id="company_name" placeholder="Company Name">
+		</div>
                 <input type="email" id="email" placeholder="Enter Student Email" required>
                 <input type="password" id="password" placeholder="Enter Password" required>
-
+		<input type="hidden" id="role" value="student">
                 <button type="submit" class="submit-btn" id="submitBtn">Register</button>
             </form>
 

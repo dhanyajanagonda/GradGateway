@@ -45,15 +45,15 @@
 
                 <div class="home-stats-row">
                     <div class="home-stat-card">
-                        <span class="stat-number">2</span>
+                        <span class="stat-number" id="statCompanies">2</span>
                         <span class="stat-text">Companies Visiting</span>
                     </div>
                     <div class="home-stat-card">
-                        <span class="stat-number">0</span>
+                        <span class="stat-number" id="statApplications">0</span>
                         <span class="stat-text">Applications</span>
                     </div>
                     <div class="home-stat-card">
-                        <span class="stat-number">0</span>
+                        <span class="stat-number" id="statInterviews">0</span>
                         <span class="stat-text">Interviews</span>
                     </div>
                 </div>
@@ -83,7 +83,7 @@
 
                 <div class="home-notice">
                     <h4>Notice Board</h4>
-                    <p>No new notices at this time. Check back regularly for updates on placement activities.</p>
+                    <p id="noticeMessage">No new notices at this time. Check back regularly for updates on placement activities.</p>
                 </div>
             </div>
         </div>
@@ -92,25 +92,7 @@
             <h2>Available Jobs</h2>
 
             <div class="jobs-container">
-
-                <div class="job-card">
-                    <h3>Software Developer</h3>
-                    <p>Infosys - Hyderabad</p>
-                    <button class="view-btn"
-                        onclick="openModal('Software Developer','Infosys','Hyderabad','5 LPA','Develop applications using Java and Spring Boot.')">
-                        View Details
-                    </button>
-                </div>
-
-                <div class="job-card">
-                    <h3>Frontend Developer</h3>
-                    <p>TCS - Bangalore</p>
-                    <button class="view-btn"
-                        onclick="openModal('Frontend Developer','TCS','Bangalore','4 LPA','Build UI using HTML, CSS and React.')">
-                        View Details
-                    </button>
-                </div>
-
+                <!-- Jobs will be loaded dynamically from database -->
             </div>
         </div>
 
@@ -124,12 +106,12 @@
                 </div>
 
                 <div class="stat-box">
-                    <h2>0</h2>
+                    <h2 id="inProgressCount">0</h2>
                     <p>In Progress</p>
                 </div>
 
                 <div class="stat-box">
-                    <h2>0</h2>
+                    <h2 id="offersCount">0</h2>
                     <p>Offers</p>
                 </div>
             </div>
@@ -140,18 +122,18 @@
         <div id="profile" class="section">
             <div class="profile-tabs">
                 <h2 class="profile-tab active" onclick="switchProfileTab('details')">My Profile</h2>
-                <!-- <h2 class="profile-tab" onclick="switchProfileTab('resume')">Resume</h2> -->
             </div>
 
             <div id="profile-details-content" class="tab-content active">
                 <div class="profile-wrapper">
                     <div class="profile-info-box">
                         <div class="profile-main">
-                            <div class="profile-avatar-large"></div>
+                            <div class="profile-avatar-large" id="profileAvatar"></div>
                             <div class="profile-name-section">
-                                <h3 id="profileUsername">Kiran</h3>
-                                <p class="profile-branch">Computer Science & Engineering</p>
-                                <p class="profile-email">chakalikiran340@gmail.com</p>
+                                <!-- Data will be filled from database -->
+                                <h3 id="profileUsername"></h3>
+                                <p class="profile-branch" id="profileBranch"></p>
+                                <p class="profile-email" id="profileEmail"></p>
                             </div>
                         </div>
                     </div>
@@ -159,119 +141,85 @@
                     <div class="profile-details-grid">
                         <div class="detail-row">
                             <div class="detail-item">
-                                <span class="detail-label">Roll Number</span>
-                                <span class="detail-value">21CS001</span>
+                                <span class="detail-label">ID Number</span>
+                                <span class="detail-value" id="profileRoll"></span>
                             </div>
                             <div class="detail-item">
-                                <span class="detail-label">Year</span>
-                                <span class="detail-value">Final Year</span>
+                                <span class="detail-label">Graduation Year</span>
+                                <span class="detail-value" id="profileYear"></span>
                             </div>
                         </div>
 
                         <div class="detail-row">
                             <div class="detail-item">
                                 <span class="detail-label">Institute</span>
-                                <span class="detail-value">GradGateway University</span>
+                                <span class="detail-value" id="profileInstitute">RGUKT RKVALLEY</span>
                             </div>
                             <div class="detail-item">
                                 <span class="detail-label">Status</span>
-                                <span class="detail-value status-active">Active</span>
+                                <span class="detail-value status-active" id="profileStatus">Active</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <span class="detail-label">Phone</span>
+                                <span class="detail-value" id="profilePhone"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Email</span>
+                                <span class="detail-value" id="profileEmail2"></span>
                             </div>
                         </div>
                     </div>
 
                     <div class="skills-section">
                         <h4>Technical Skills</h4>
-
-                        <div class="skills-category">
-                            <div class="skills-category-label">Programming Languages</div>
-                            <ul class="skills-list">
-                                <li>Java <span class="skill-level">Advanced</span></li>
-                                <li>Python <span class="skill-level">Intermediate</span></li>
-                                <li>JavaScript <span class="skill-level">Intermediate</span></li>
-                            </ul>
-                        </div>
-
-                        <div class="skills-category">
-                            <div class="skills-category-label">Web Technologies</div>
-                            <ul class="skills-list">
-                                <li>HTML5 <span class="skill-level">Advanced</span></li>
-                                <li>CSS3 <span class="skill-level">Intermediate</span></li>
-                                <li>SQL <span class="skill-level">Intermediate</span></li>
-                            </ul>
-                        </div>
-
-                        <div class="skills-category">
-                            <div class="skills-category-label">Concepts</div>
-                            <ul class="skills-list">
-                                <li>Data Structures</li>
-                                <li>Algorithms</li>
-                                <li>Database Management</li>
-                            </ul>
+                        <div id="profileSkills" class="skills-list-container">
+                            <!-- Skills will be loaded from database -->
+                            <p>No skills added yet</p>
                         </div>
                     </div>
-                </div>
-
-                <div id="profile-resume-content" class="tab-content">
-                    <div class="resume-paper">
-                        <div class="resume-header">
-                            <h1 id="resumeName">Kiran</h1>
-                            <p>Computer Science & Engineering | GradGateway University</p>
-                            <div class="resume-contact">
-                                <span>📧 chakalikiran340@gmail.com</span>
-                                <span>📍 Hyderabad, India</span>
-                                <span>🔗 LinkedIn.com/in/kiran</span>
-                            </div>
-                        </div>
-
-                        <div class="resume-main-section">
-                            <h3>Summary</h3>
-                            <p>Dedicated Computer Science student with a strong foundation in software development, web
-                                technologies, and data structures. Passionate about building scalable applications and
-                                solving complex problems.</p>
-                        </div>
-
-                        <div class="resume-main-section">
-                            <h3>Education</h3>
-                            <div class="resume-item">
-                                <div class="resume-item-header">
-                                    <strong>B.Tech in Computer Science & Engineering</strong>
-                                    <span>2021 - 2025</span>
-                                </div>
-                                <p>GradGateway University | CGPA: 8.5/10</p>
-                            </div>
-                        </div>
-
-                        <div class="resume-main-section">
-                            <h3>Technical Skills</h3>
-                            <div class="resume-skills-grid">
-                                <div class="resume-skill-group">
-                                    <strong>Languages:</strong> Java, Python, JavaScript, C++, SQL
-                                </div>
-                                <div class="resume-skill-group">
-                                    <strong>Web:</strong> HTML5, CSS3, React, Node.js
-                                </div>
-                                <div class="resume-skill-group">
-                                    <strong>Tools:</strong> Git, VS Code, Docker
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="resume-main-section">
-                            <h3>Projects</h3>
-                            <div class="resume-item">
-                                <div class="resume-item-header">
-                                    <strong>GradGateway Placement Portal</strong>
-                                    <span>Jan 2024 - Present</span>
-                                </div>
-                                <p>Developed a comprehensive placement management system using HTML, CSS, and JS.
-                                    Implemented secure login systems and real-time job application tracking.</p>
-                            </div>
-                        </div>
+                    
+                    <!-- Edit Profile Button -->
+                    <div style="text-align: center; margin-top: 30px; padding: 20px;">
+                        <button onclick="window.location.href='edit_student_profile.html'" 
+                                style="background: #3b82f6; color: white; border: none; padding: 12px 30px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 16px;">
+                            Edit Profile
+                        </button>
                     </div>
                 </div>
             </div>
 
+            <div id="profile-resume-content" class="tab-content">
+                <div class="resume-paper">
+                    <div class="resume-header">
+                        <h1 id="resumeName"></h1>
+                        <p id="resumeSubtitle"></p>
+                        <div class="resume-contact" id="resumeContact"></div>
+                    </div>
+
+                    <div class="resume-main-section">
+                        <h3>Summary</h3>
+                        <p id="resumeSummary"></p>
+                    </div>
+
+                    <div class="resume-main-section">
+                        <h3>Education</h3>
+                        <div id="resumeEducation"></div>
+                    </div>
+
+                    <div class="resume-main-section">
+                        <h3>Technical Skills</h3>
+                        <div id="resumeSkills" class="resume-skills-grid"></div>
+                    </div>
+
+                    <div class="resume-main-section">
+                        <h3>Projects</h3>
+                        <div id="resumeProjects"></div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- MODAL -->
@@ -288,6 +236,7 @@
                     <p><strong>Description:</strong></p>
                     <p id="modalDesc"></p>
 
+                    <input type="hidden" id="modalJobId">
                     <button id="applyButton" class="apply-btn" onclick="showApplicationForm()">Apply Now</button>
                 </div>
 
@@ -351,7 +300,7 @@
         © 2026 <strong>GradGateway</strong> | Official Placement Portal • Built for Excellence
     </footer>
 
-        <script src="Student.js"></script>
+    <script src="Student.js"></script>
 
 </body>
 
