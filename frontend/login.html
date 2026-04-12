@@ -12,7 +12,6 @@
 
 <body>
 
-    <!-- NAVBAR -->
     <div class="navbar">
         <div class="navbar-left">
             <img src="logo.png" alt="Logo">
@@ -20,30 +19,31 @@
         </div>
     </div>
 
-    <!-- LOGIN CARD -->
     <div class="container">
         <div class="card">
-
-            <h2 id="formTitle">Login</h2>
+            <h2>Login</h2>
 
             <div class="role-buttons">
                 <button type="button" id="studentBtn" class="role-btn active">Student</button>
-		<button type="button" id="recruiterBtn" class="role-btn">Recruiter</button>
+                <button type="button" id="recruiterBtn" class="role-btn">Recruiter</button>
             </div>
 
             <form id="authForm">
-                <input type="text" id="username" placeholder="Enter Username" required>
+                <!-- STUDENT ONLY FIELD - ID NUMBER -->
+                <div id="studentIdField">
+                    <input type="text" id="id_number" placeholder="Enter ID Number (e.g., R220001)">
+                </div>
+                
                 <input type="email" id="email" placeholder="Enter Student Email" required>
                 <input type="password" id="password" placeholder="Enter Password" required>
-		<input type="hidden" id="role" value="student">
-                <button type="submit" class="submit-btn" id="submitBtn">Login</button>
+                <input type="hidden" id="role" value="student">
+
+                <button type="submit" class="submit-btn">Login</button>
             </form>
 
             <div class="switch-link">
-                <a href="register.html" style="text-decoration: none; color: inherit;">Don't have an account?
-                    Register</a>
+                <a href="register.html">Don't have an account? Register</a>
             </div>
-
         </div>
     </div>
 

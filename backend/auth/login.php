@@ -8,37 +8,61 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
+$id_number = $_POST['id_number'] ?? '';
 $email = $_POST['email'] ?? '';
 $password = $_POST['password'] ?? '';
 $role = $_POST['role'] ?? '';
 
-if (empty($email) || empty($password) || empty($role)) {
-    echo json_encode(['success' => false, 'message' => 'All fields required']);
-    exit();
-}
-
-$result = mysqli_query($conn, "SELECT * FROM users WHERE email = '$email' AND role = '$role'");
-
-if (mysqli_num_rows($result) == 0) {
-    echo json_encode(['success' => false, 'message' => 'User not found']);
-    exit();
-}
-
-$user = mysqli_fetch_assoc($result);
-
-if (password_verify($password, $user['password'])) {
-    $_SESSION['user_id'] = $user['user_id'];
-    $_SESSION['username'] = $user['username'];
-    $_SESSION['role'] = $user['role'];
+// Student validation - check ID number matches email prefix
+if ($role === 'student') {
+    if (empty($id_number)) {
+        echo json_encode(['success' => false, 'message' => 'ID Number required']);
+        exit();
+    }
     
-    echo json_encode([
-        'success' => true,
-        'user_id' => $user['user_id'],
-        'username' => $user['username'],
-        'role' => $user['role']
-    ]);
+    $emailPrefix = explode('@', $email)[0];
+    if ($id_number !== $emailPrefix) {
+        echo json_encode(['success' => false, 'message' => 'ID Number must match email username']);
+        exit();
+    }
+    
+    // Try to find student by ID number first
+    $sql = "SELECT u.* FROM users u 
+            JOIN student_profiles sp ON u.user_id = sp.user_id 
+            WHERE sp.roll_number = '$id_number' AND u.role = 'student'";
+    $result = mysqli_query($conn, $sql);
+    
+    if (mysqli_num_rows($result) == 1) {
+        $user = mysqli_fetch_assoc($result);
+        if (password_verify($password, $user['password'])) {
+            $_SESSION['user_id'] = $user['user_id'];
+            $_SESSION['username'] = $user['username'];
+            $_SESSION['role'] = $user['role'];
+            echo json_encode(['success' => true, 'user_id' => $user['user_id'], 'username' => $user['username'], 'role' => $user['role']]);
+            exit();
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Invalid password']);
+            exit();
+        }
+    }
+}
+
+// Fallback: login by email
+$sql = "SELECT * FROM users WHERE email = '$email' AND role = '$role'";
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) == 1) {
+    $user = mysqli_fetch_assoc($result);
+    if (password_verify($password, $user['password'])) {
+        $_SESSION['user_id'] = $user['user_id'];
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['role'] = $user['role'];
+        echo json_encode(['success' => true, 'user_id' => $user['user_id'], 'username' => $user['username'], 'role' => $user['role']]);
+    } else {
+        echo json_encode(['success' => false, 'message' => 'Invalid password']);
+    }
 } else {
-    echo json_encode(['success' => false, 'message' => 'Wrong password']);
+    echo json_encode(['success' => false, 'message' => 'User not found']);
 }
 
 mysqli_close($conn);

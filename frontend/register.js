@@ -4,46 +4,92 @@ const studentBtn = document.getElementById("studentBtn");
 const recruiterBtn = document.getElementById("recruiterBtn");
 const emailInput = document.getElementById("email");
 const roleInput = document.getElementById("role");
+const studentIdField = document.getElementById("studentIdField");
 const companyField = document.getElementById("companyField");
+const idNumberInput = document.getElementById("id_number");
 const companyInput = document.getElementById("company_name");
 
-if (studentBtn) {
-    studentBtn.onclick = () => {
-        selectedRole = "student";
-        studentBtn.classList.add("active");
-        if (recruiterBtn) recruiterBtn.classList.remove("active");
-        emailInput.placeholder = "student@rguktrkv.ac.in";
-        if (roleInput) roleInput.value = "student";
-        if (companyField) companyField.style.display = "none";
-        if (companyInput) companyInput.required = false;
-    };
+// Function to set Student view
+function setStudentView() {
+    studentIdField.style.display = "block";    // SHOW ID field
+    companyField.style.display = "none";       // HIDE Company field
+    idNumberInput.required = true;
+    companyInput.required = false;
 }
 
-if (recruiterBtn) {
-    recruiterBtn.onclick = () => {
-        selectedRole = "recruiter";
-        recruiterBtn.classList.add("active");
-        if (studentBtn) studentBtn.classList.remove("active");
-        emailInput.placeholder = "company@email.com";
-        if (roleInput) roleInput.value = "recruiter";
-        if (companyField) companyField.style.display = "block";
-        if (companyInput) companyInput.required = true;
-    };
+// Function to set Recruiter view
+function setRecruiterView() {
+    studentIdField.style.display = "none";     // HIDE ID field
+    companyField.style.display = "block";      // SHOW Company field
+    idNumberInput.required = false;
+    companyInput.required = true;
 }
+
+// Set initial view (Student selected by default)
+setStudentView();
+
+// Student button click
+studentBtn.onclick = () => {
+    selectedRole = "student";
+    studentBtn.classList.add("active");
+    recruiterBtn.classList.remove("active");
+    emailInput.placeholder = "student@rguktrkv.ac.in";
+    roleInput.value = "student";
+    setStudentView();
+};
+
+// Recruiter button click
+recruiterBtn.onclick = () => {
+    selectedRole = "recruiter";
+    recruiterBtn.classList.add("active");
+    studentBtn.classList.remove("active");
+    emailInput.placeholder = "company@email.com";
+    roleInput.value = "recruiter";
+    setRecruiterView();
+};
 
 document.getElementById("authForm").onsubmit = async function(e) {
     e.preventDefault();
 
+    const username = document.getElementById("username").value;
+    const id_number = idNumberInput.value;
+    const company_name = companyInput.value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const role = selectedRole;
+
     const data = {
-        username: document.getElementById("username").value,
-        company_name: companyInput ? companyInput.value : '',
-        email: document.getElementById("email").value,
-        password: document.getElementById("password").value,
-        role: selectedRole
+        username: username,
+        id_number: id_number,
+        company_name: company_name,
+        email: email,
+        password: password,
+        role: role
     };
 
     if (data.password.length < 6) {
         alert("Password must be at least 6 characters");
+        return;
+    }
+
+    // Student validations
+    if (data.role === "student") {
+        if (!data.id_number) {
+            alert("Please enter your ID Number");
+            return;
+        }
+        
+        // NEW VALIDATION: Check if ID number matches email prefix
+        const emailPrefix = email.split('@')[0];
+        if (id_number !== emailPrefix) {
+            alert("ID Number must match the username part of your email!\n\nExample:\nID: R220001\nEmail: R220001@rguktrkv.ac.in");
+            return;
+        }
+    }
+
+    // Recruiter validation
+    if (data.role === "recruiter" && !data.company_name) {
+        alert("Please enter company name");
         return;
     }
 
