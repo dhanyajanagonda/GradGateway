@@ -40,12 +40,12 @@ function logout() {
 async function loadDashboardStats() {
     try {
         // Get jobs count
-        const jobsResponse = await fetch('http://localhost/GradGateway/backend/recruiter/get_posted_jobs.php');
+        const jobsResponse = await fetch('http://localhost:8080/GradGateway/backend/recruiter/get_posted_jobs.php');
         const jobs = await jobsResponse.json();
         const jobsCount = jobs.length;
         
         // Get applications and counts
-        const appsResponse = await fetch('http://localhost/GradGateway/backend/recruiter/get_applications.php');
+        const appsResponse = await fetch('http://localhost:8080/GradGateway/backend/recruiter/get_applications.php');
         const applications = await appsResponse.json();
         const appsCount = applications.length;
         
@@ -90,7 +90,7 @@ async function postJob() {
     };
 
     try {
-        const response = await fetch('http://localhost/GradGateway/backend/recruiter/post_job.php', {
+        const response = await fetch('http://localhost:8080/GradGateway/backend/recruiter/post_job.php', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: new URLSearchParams(data)
@@ -129,7 +129,7 @@ async function loadJobs() {
     jobList.innerHTML = '<p style="text-align: center; padding: 20px;">Loading jobs...</p>';
     
     try {
-        const response = await fetch('http://localhost/GradGateway/backend/recruiter/get_posted_jobs.php');
+        const response = await fetch('http://localhost:8080/GradGateway/backend/recruiter/get_posted_jobs.php');
         
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -174,7 +174,7 @@ async function loadApplications() {
     appsList.innerHTML = '<p style="padding: 20px;">Loading applications...</p>';
     
     try {
-        const response = await fetch('http://localhost/GradGateway/backend/recruiter/get_applications.php');
+        const response = await fetch('http://localhost:8080/GradGateway/backend/recruiter/get_applications.php');
         
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -271,7 +271,7 @@ async function updateStatus(application_id, status) {
     };
 
     try {
-        const response = await fetch('http://localhost/GradGateway/backend/recruiter/update_application.php', {
+        const response = await fetch('http://localhost:8080/GradGateway/backend/recruiter/update_application.php', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: new URLSearchParams(data)
@@ -294,7 +294,7 @@ async function updateStatus(application_id, status) {
 
 async function loadProfile() {
     try {
-        const response = await fetch('http://localhost/GradGateway/backend/recruiter/get_profile.php');
+        const response = await fetch('http://localhost:8080/GradGateway/backend/recruiter/get_profile.php');
         
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);

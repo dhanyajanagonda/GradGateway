@@ -1,11 +1,5 @@
 <?php
-// Custom function for PHP 7.x
-if (!function_exists('str_ends_with')) {
-    function str_ends_with($haystack, $needle) {
-        return substr($haystack, -strlen($needle)) === $needle;
-    }
-}
-
+require_once '../includes/cors.php';
 header('Content-Type: application/json');
 require_once '../config/database.php';
 

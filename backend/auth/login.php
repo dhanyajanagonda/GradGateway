@@ -1,4 +1,5 @@
 <?php
+require_once '../includes/cors.php';
 session_start();
 header('Content-Type: application/json');
 require_once '../config/database.php';
@@ -47,7 +48,6 @@ if ($role === 'student') {
     }
 }
 
-// Fallback: login by email
 $sql = "SELECT * FROM users WHERE email = '$email' AND role = '$role'";
 $result = mysqli_query($conn, $sql);
 

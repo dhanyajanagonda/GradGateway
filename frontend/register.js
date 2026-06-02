@@ -94,7 +94,7 @@ document.getElementById("authForm").onsubmit = async function(e) {
     }
 
     try {
-        const response = await fetch('http://localhost/GradGateway/backend/auth/register.php', {
+        const response = await fetch('http://localhost:8080/GradGateway/backend/auth/register.php', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: new URLSearchParams(data)

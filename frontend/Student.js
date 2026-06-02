@@ -3,7 +3,7 @@ let currentJob = null;
 // ============= APPLIED JOBS FUNCTION - Load from DATABASE =============
 async function loadAppliedJobsFromDatabase() {
     try {
-        const response = await fetch('http://localhost/GradGateway/backend/student/get_my_applications.php');
+        const response = await fetch('http://localhost:8080/GradGateway/backend/student/get_my_applications.php');
         
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -12,17 +12,13 @@ async function loadAppliedJobsFromDatabase() {
         const applications = await response.json();
         console.log("Applications from database:", applications);
         
-        // Store applied job IDs to prevent duplicate applications
         const appliedJobIds = applications.map(app => app.job_id);
         localStorage.setItem('appliedJobIds', JSON.stringify(appliedJobIds));
         
-        // Update Applied Jobs section
         const appliedList = document.getElementById("appliedList");
         const totalCount = document.getElementById("totalCount");
         const inProgressCount = document.getElementById("inProgressCount");
         const offersCount = document.getElementById("offersCount");
-        
-        // Update Home section stats
         const statApplications = document.getElementById("statApplications");
         const statInterviews = document.getElementById("statInterviews");
         
@@ -46,7 +42,6 @@ async function loadAppliedJobsFromDatabase() {
         }
         
         applications.forEach(app => {
-            // Count for stats
             if (app.status === 'Pending' || app.status === 'Under Review' || app.status === 'New') {
                 inProgress++;
             } else if (app.status === 'Shortlisted') {
@@ -55,7 +50,6 @@ async function loadAppliedJobsFromDatabase() {
                 interviews++;
             }
             
-            // Set status class for styling
             let statusClass = 'status-pending';
             if (app.status === 'Shortlisted') statusClass = 'status-shortlisted';
             if (app.status === 'Interview Scheduled') statusClass = 'status-interview';
@@ -91,7 +85,7 @@ async function loadJobs() {
     jobsContainer.innerHTML = '<p style="text-align: center; padding: 50px;">Loading jobs...</p>';
     
     try {
-        const response = await fetch('http://localhost/GradGateway/backend/student/get_jobs.php');
+        const response = await fetch('http://localhost:8080/GradGateway/backend/student/get_jobs.php');
         
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -126,11 +120,10 @@ async function loadJobs() {
     }
 }
 
-// ============= PROFILE FUNCTION - UPDATED WITH CACHE BUSTING =============
+// ============= PROFILE FUNCTION =============
 async function loadProfile() {
     try {
-        // Add timestamp to prevent caching
-        const response = await fetch('http://localhost/GradGateway/backend/student/get_profile.php?t=' + Date.now());
+        const response = await fetch('http://localhost:8080/GradGateway/backend/student/get_profile.php?t=' + Date.now());
         
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -190,9 +183,9 @@ function showSection(id, btn) {
     
     if (id === 'jobs') loadJobs();
     if (id === 'applied') loadAppliedJobsFromDatabase();
-    if (id === 'profile') loadProfile(); // Now fetches fresh data
+    if (id === 'profile') loadProfile();
     if (id === 'home') {
-        loadAppliedJobsFromDatabase(); // Refresh stats when home is shown
+        loadAppliedJobsFromDatabase();
     }
 }
 
@@ -216,7 +209,6 @@ function openModal(job) {
     document.getElementById("applyingFor").innerText = job.title;
     document.getElementById("applyingAt").innerText = job.company;
     
-    // Reset file upload display
     const uploadText = document.querySelector(".upload-text");
     const fileUploadWrapper = document.querySelector(".file-upload-wrapper");
     if (uploadText) {
@@ -228,7 +220,6 @@ function openModal(job) {
     }
     document.getElementById("resumeUpload").value = "";
     
-    // Check if already applied
     const appliedJobIds = JSON.parse(localStorage.getItem('appliedJobIds')) || [];
     const applyButton = document.getElementById("applyButton");
     
@@ -250,10 +241,9 @@ function openModal(job) {
     
     document.getElementById("jobModal").style.display = "block";
     
-    // Pre-fill with profile data
     setTimeout(async function() {
         try {
-            const response = await fetch('http://localhost/GradGateway/backend/student/get_profile.php');
+            const response = await fetch('http://localhost:8080/GradGateway/backend/student/get_profile.php');
             const profile = await response.json();
             if (profile) {
                 document.getElementById("fullName").value = profile.full_name || '';
@@ -301,7 +291,7 @@ async function submitApplication() {
     formData.append('resume', resume);
 
     try {
-        const response = await fetch('http://localhost/GradGateway/backend/student/apply_job.php', {
+        const response = await fetch('http://localhost:8080/GradGateway/backend/student/apply_job.php', {
             method: 'POST',
             body: formData
         });
@@ -310,12 +300,10 @@ async function submitApplication() {
         console.log('Application response:', data);
         
         if (data.success) {
-            // NO ALERT HERE - just show the success modal
             document.getElementById("applicationForm").style.display = "none";
             document.getElementById("successView").style.display = "block";
             document.getElementById("successJob").innerText = currentJob.title + ' at ' + currentJob.company;
             
-            // Refresh applications and stats
             await loadAppliedJobsFromDatabase();
             
         } else {
@@ -360,7 +348,6 @@ document.addEventListener("DOMContentLoaded", function() {
     const displayUsername = document.getElementById("displayUsername");
     if (displayUsername) displayUsername.innerText = username;
     
-    // ============= FILE UPLOAD HANDLER =============
     const resumeUpload = document.getElementById("resumeUpload");
     if (resumeUpload) {
         resumeUpload.addEventListener("change", function(e) {
@@ -370,7 +357,6 @@ document.addEventListener("DOMContentLoaded", function() {
             
             if (fileName) {
                 uploadText.innerText = fileName;
-                // Change style to indicate file selected
                 fileUploadWrapper.style.borderColor = "#10b981";
                 fileUploadWrapper.style.background = "#f0fdf4";
             } else {
@@ -381,8 +367,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
     
-    // Load all data
     loadJobs();
     loadAppliedJobsFromDatabase();
-    loadProfile(); // Load fresh profile data
+    loadProfile();
 });

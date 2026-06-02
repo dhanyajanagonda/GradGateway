@@ -354,7 +354,7 @@
             document.getElementById('avatarDisplay').innerText = username.charAt(0).toUpperCase();
 
             try {
-                const response = await fetch('http://localhost/GradGateway/backend/student/get_profile.php');
+                const response = await fetch('http://localhost:8080/GradGateway/backend/student/get_profile.php');
                 const profile = await response.json();
                 
                 if (profile) {
@@ -384,7 +384,7 @@
             };
 
             try {
-                const response = await fetch('http://localhost/GradGateway/backend/student/update_profile.php', {
+                const response = await fetch('http://localhost:8080/GradGateway/backend/student/update_profile.php', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/x-www-form-urlencoded'},
                     body: new URLSearchParams(data)
